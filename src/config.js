@@ -17,5 +17,6 @@ export const config = {
   dbPassword: process.env.DB_PASSWORD,
 
   jwtSecret: process.env.JWT_SECRET,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "1h",
 };
  

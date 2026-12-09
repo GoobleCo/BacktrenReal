@@ -20,7 +20,7 @@ export const createHead = async ({ name, description }) => {
 
 export const updateHead = async (id, { name, description }) => {
 	const result = await pool.query(
-		"UPDATE heads SET name = $1, description = $2 WHERE id = $3 RETURNING *",
+		"UPDATE heads SET name = COALESCE($1, name), description = COALESCE($2, description), updated_at = NOW() WHERE id = $3 RETURNING *",
 		[name, description, id]
 	);
 	return result.rows[0];
