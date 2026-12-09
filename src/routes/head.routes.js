@@ -1,5 +1,6 @@
 import { Router } from "express";
 import * as headController from "../controllers/head.controllers.js";
+import { verifyToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
@@ -14,13 +15,15 @@ const router = Router();
  *         description: Lista de heads
  *   post:
  *     tags: [Heads]
- *     summary: Crear un head
+ *     summary: Crear un head (requiere token)
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       201:
  *         description: Head creado
  */
 router.get("/", headController.getAll);
-router.post("/", headController.create);
+router.post("/", verifyToken, headController.create);
 
 /**
  * @openapi
@@ -33,19 +36,23 @@ router.post("/", headController.create);
  *         description: Head encontrado
  *   put:
  *     tags: [Heads]
- *     summary: Actualizar un head
+ *     summary: Actualizar un head (requiere token)
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Head actualizado
  *   delete:
  *     tags: [Heads]
- *     summary: Eliminar un head
+ *     summary: Eliminar un head (requiere token)
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       204:
  *         description: Head eliminado
  */
 router.get("/:id", headController.getById);
-router.put("/:id", headController.update);
-router.delete("/:id", headController.remove);
+router.put("/:id", verifyToken, headController.update);
+router.delete("/:id", verifyToken, headController.remove);
 
 export default router;

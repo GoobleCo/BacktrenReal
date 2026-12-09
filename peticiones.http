@@ -1,40 +1,67 @@
-@url=https://backtren-eight.vercel.app
+@url=http://localhost:3000
+# Para probar contra Vercel, cambiá la línea de arriba por:
+# @url=https://backtren-eight.vercel.app
 
-GET {{url}}/api/health
+# Pegá acá el token que te devuelve el login (sin comillas)
+@token=PEGAR_TOKEN_ACA
 
-###
-
-GET {{url}}/api/db
-
-###
-
-# Get all users
-GET {{url}}/api/users
+GET {{url}}/health
 
 ###
 
-# Get user by ID
-GET {{url}}/api/users/1
+GET {{url}}/db
 
 ###
 
-# Create new user
-POST {{url}}/api/users
+# ---------- AUTH ----------
+
+# Registrarse (la contraseña se guarda encriptada)
+POST {{url}}/auth/register
 Content-Type: application/json
 
 {
   "email": "user@example.com",
   "username": "testuser",
-  "password_hash": "hashed_password_here",
+  "password": "secreto123",
   "first_name": "John",
   "last_name": "Doe"
 }
 
 ###
 
-# Update user
-PUT {{url}}/api/users/1
+# Login: devuelve el token
+POST {{url}}/auth/login
 Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "secreto123"
+}
+
+###
+
+# Ver mi usuario (requiere token)
+GET {{url}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+# ---------- USERS ----------
+
+# Get all users
+GET {{url}}/users
+
+###
+
+# Get user by ID
+GET {{url}}/users/1
+
+###
+
+# Update user (requiere token, y solo tu propio usuario)
+PUT {{url}}/users/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "email": "updated@example.com",
@@ -43,5 +70,34 @@ Content-Type: application/json
 
 ###
 
-# Delete user
-DELETE {{url}}/api/users/1
+# Delete user (requiere token, y solo tu propio usuario)
+DELETE {{url}}/users/1
+Authorization: Bearer {{token}}
+
+###
+
+# ---------- HEADS ----------
+
+GET {{url}}/heads
+
+###
+
+# Crear head (requiere token)
+POST {{url}}/heads
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Mi head",
+  "description": "Una descripción"
+}
+
+###
+
+# Sin token: tiene que devolver 401
+POST {{url}}/heads
+Content-Type: application/json
+
+{
+  "name": "No debería crearse"
+}

@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 
 const swaggerFiles = [
   path.resolve(__dirname, "routes", "health.routes.js"),
+  path.resolve(__dirname, "routes", "auth.routes.js"),
   path.resolve(__dirname, "routes", "users.routes.js"),
   path.resolve(__dirname, "routes", "head.routes.js"),
   path.resolve(__dirname, "routes", "db.routes.js"),
@@ -30,10 +31,16 @@ const getSwaggerSpec = () => {
       ],
       tags: [
         { name: "Health", description: "Endpoints de estado del servicio" },
+        { name: "Auth", description: "Registro, login y usuario logueado" },
         { name: "Users", description: "Gestión de usuarios" },
         { name: "Heads", description: "Gestión de heads" },
         { name: "Database", description: "Diagnóstico de base de datos" },
       ],
+      components: {
+        securitySchemes: {
+          bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
+        },
+      },
     },
     apis: swaggerFiles,
   });

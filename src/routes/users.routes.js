@@ -1,5 +1,6 @@
 import { Router } from "express";
 import * as userController from "../controllers/users.controllers.js";
+import { verifyToken, isSelf } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
@@ -14,20 +15,21 @@ const router = Router();
  *         description: Lista de usuarios
  *   post:
  *     tags: [Users]
- *     summary: Crear un usuario
+ *     summary: Crear un usuario (la contraseña se guarda encriptada)
+ *     description: Igual que /auth/register pero sin devolver token.
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
  *             type: object
- *             required: [email, username, password_hash]
+ *             required: [email, username, password]
  *             properties:
  *               email:
  *                 type: string
  *               username:
  *                 type: string
- *               password_hash:
+ *               password:
  *                 type: string
  *               first_name:
  *                 type: string
@@ -57,7 +59,9 @@ router.post("/", userController.create);
  *         description: Usuario encontrado
  *   put:
  *     tags: [Users]
- *     summary: Actualizar un usuario
+ *     summary: Actualizar tu propio usuario (requiere token)
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -69,7 +73,9 @@ router.post("/", userController.create);
  *         description: Usuario actualizado
  *   delete:
  *     tags: [Users]
- *     summary: Eliminar un usuario
+ *     summary: Eliminar tu propio usuario (requiere token)
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -81,7 +87,7 @@ router.post("/", userController.create);
  *         description: Usuario eliminado
  */
 router.get("/:id", userController.getById);
-router.put("/:id", userController.update);
-router.delete("/:id", userController.remove);
+router.put("/:id", verifyToken, isSelf, userController.update);
+router.delete("/:id", verifyToken, isSelf, userController.remove);
 
 export default router;
